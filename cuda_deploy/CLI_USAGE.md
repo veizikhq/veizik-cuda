@@ -124,7 +124,7 @@ Flags valid for every model:
 |---|---|---|---|
 | `--tokens N`, `--max-tokens N` | whole number (1 – 4096) | `128` | generation length; `--steps N` means the same; a bare number after the prompt is the same too |
 | `--ignore-eos` | *(no value)* | off | emit exactly N tokens instead of stopping at end-of-turn |
-| `--mode M` | `quality` · `balanced` · `fast` · `ultrafast` · `low-memory` | `balanced` | quality / memory / speed preset (see [`USAGE_GUIDE.md`](USAGE_GUIDE.md) §5) |
+| `--mode M` | `quality` · `balanced` · `fast` · `ultrafast` · `low-memory` | `balanced` | quality / memory / speed preset (see [`USAGE_GUIDE.md`](USAGE_GUIDE.md) §5). WAN: 4 modes `quality`·`balanced`·`fast`·`ultrafast`, default `quality`; `low-memory` is not available for WAN (exit 2). Per model: `veizik inspect <model>` |
 | `--temperature X` | 0 – 2 | `0` (greedy) | sampling temperature — **experimental** |
 | `--top-p X` | 0 – 1 | — | nucleus threshold — **experimental** |
 | `--top-k N` | 0 – 1000 | — | top-k — **experimental** |

@@ -61,6 +61,7 @@ The sections below describe 1.0.0; everything in them still applies to 1.1.0.
   CLI's command line.
 - `veizik run` for the five models with five modes (`quality`, `balanced`, `fast`, `ultrafast`,
   `low-memory`), prompt from text, file, or token ids, and opt-in experimental sampling.
+  (WAN video: 4 modes `quality`·`balanced`·`fast`·`ultrafast`, default `quality`; `low-memory` is not available for WAN, exit 2.)
 - Per-architecture native GPU code for `sm_80` through `sm_120a`.
 - Device-bound activation, per device rather than per model: browser approval, or browser-free
   activation with an account key and CLI password (`activate --key … --password-stdin`);

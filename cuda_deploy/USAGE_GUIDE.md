@@ -22,9 +22,10 @@ Each `run` loads the model, generates and exits, so model load time is paid on e
 `serve` to keep the model resident.
 
 **Profiles.** The user-selectable performance profile is `--mode`, and only on `run`:
-`quality`, `balanced` (default), `fast`, `ultrafast`, `low-memory` (§5). `serve` takes no `--mode`; it
+`quality`, `balanced` (default for the language models), `fast`, `ultrafast`, `low-memory` (§5). `serve` takes no `--mode`; it
 always runs the `balanced` configuration. `bench` runs `balanced`. An unknown mode is an error
-(exit 2), never a silent substitution.
+(exit 2), never a silent substitution. The modes a model accepts are listed by `veizik inspect <model>`.
+**WAN (video):** 4 modes `quality` · `balanced` · `fast` · `ultrafast`, default `quality`; `low-memory` is not available for WAN (exit 2).
 
 **Output.** `veizik run` writes its output to `gen.txt` in `--out`; for text use `veizik chat` or `veizik serve`.
 
@@ -280,7 +281,7 @@ about 3.4 GB in use at ready; Qwen3.6-35B-A3B 27.1 GB in use of 32.6 GB at ready
   run, so you can see where time goes on your own prompt. Prefill throughput is not published for
   this release (the measured prompt pass is only 21 tokens and is latency-bound).
 - **Memory grows with context** (the KV cache scales with positions) on top of the resident weights.
-  If a long-prompt run is tight, use a smaller model, `--mode low-memory`, or a shorter prompt.
+  If a long-prompt run is tight, use a smaller model, `--mode low-memory` (language models), or a shorter prompt.
 - Put long prompts in a file and pass them as `"$(cat question.txt)"`. For the server, keep prompt plus
   `max_tokens` inside the window or split the document.
 
@@ -308,15 +309,16 @@ veizik run qwen35_9b "Give me a product tagline."                               
 
 ## 5. Performance — what you can tune
 
-The one speed / quality / memory control is `--mode` on `run`:
+The one speed / quality / memory control is `--mode` on `run`. The table below is for the language models.
+**WAN (video):** 4 modes `quality` · `balanced` · `fast` · `ultrafast`, default `quality`; `low-memory` is not available for WAN (exit 2).
 
 | mode | what it is for | measured here |
 |---|---|---|
 | `quality` | closest to the original checkpoint; most memory, slowest | 7–21 % lower decode tok/s than `balanced` on the dense models; Qwen3.6-35B-A3B in this mode did not complete on a 32 GB RTX 5090 (the engine exited 2 after loading), and the launcher falls back to `balanced` on GPUs under about 26 GB with a message |
-| `balanced` *(default)* | the configuration every published speed figure is measured with | the board in [`bench/REPRODUCIBILITY.md`](bench/REPRODUCIBILITY.md) |
+| `balanced` *(default for the language models)* | the configuration every published speed figure is measured with | the board in [`bench/REPRODUCIBILITY.md`](bench/REPRODUCIBILITY.md) |
 | `fast` | a speed preset | no change on the four dense models (same decode tok/s and memory as `balanced`, within run-to-run noise); +21 % decode tok/s on Qwen3.6-35B-A3B at the same memory (544.7 vs 449.9 tok/s on an RTX 5090) |
 | `ultrafast` | the quickest preset; same trade-off as `fast` | not measured separately in this release |
-| `low-memory` | smallest footprint, lowest quality | not measured in this release |
+| `low-memory` | smallest footprint, lowest quality (language models only; not available for WAN) | not measured in this release |
 
 What you can do:
 
@@ -350,7 +352,7 @@ What you can do:
 | exit `2` "`<flag>` does not apply to this model." | the flag is not in this engine's accepted set | use only the flags listed for the model in [`CLI_USAGE.md`](CLI_USAGE.md) (`run`) |
 | exit `2` "`--out` takes an absolute directory" / "`--out` must be outside the bundle" | `--out` is relative, or inside the engine folder | give an absolute folder outside the engine folder (the default `~/veizik-out` is fine) |
 | `quality … does not fit this N MiB GPU; using balanced` | 35B-A3B `quality` needs about 26 GB or more | accept `balanced`, or use a larger card |
-| CUDA out-of-memory | the model, mode and context do not fit | use a smaller model or `--mode low-memory`; close other GPU programs |
+| CUDA out-of-memory | the model, mode and context do not fit | use a smaller model or `--mode low-memory` (language models; not WAN); close other GPU programs |
 | `run` / `serve` exits `1` after the engine finished | the engine could not confirm the configuration it ran in; the result is not what you asked for | re-run; report it if it repeats |
 | exit `2` on an `--image` / `--video` run | wrong model, more than one input, no text prompt, or an unusable file or frame set | see §1a |
 | "the image stage refused this request (status 50)" | the GPU has no image / video stage code (supported: `sm_86`, `sm_89`, `sm_120a`) | use a supported GPU, or text input |
