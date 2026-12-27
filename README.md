@@ -1,6 +1,6 @@
 # veizik-cuda
 
-![release](https://img.shields.io/badge/release-flux_1.0.6_sd35_1.0.1_qwen_1.1.4_wan_1.2.94-1f6feb)
+![release](https://img.shields.io/badge/release-flux_1.0.7_sd35_1.0.1_qwen_1.1.4_wan_1.2.94-1f6feb)
 ![platform](https://img.shields.io/badge/platform-Linux_x86--64_NVIDIA_sm__80--sm__120a-444)
 ![dependencies](https://img.shields.io/badge/dependencies-NVIDIA_driver_only-2ea043)
 ![licence](https://img.shields.io/badge/licence-free_for_personal_and_eval-informational)
@@ -87,7 +87,7 @@ veizik run wan22_i2v_a14b "a bird takes off from a branch" \
 The WAN package carries six kernel sets, one per architecture: `sm_80`, `sm_86`, `sm_89`, `sm_90a`, `sm_100a` and `sm_120a`. Every speed figure Veizik states for this bundle was measured on an RTX 3090 (`sm_86`) only; other GPUs run their own kernel sets at speeds not measured.
 
 
-**Image — veizik-flux 1.0.6** (8 FLUX.1 [dev] pipelines in one package)
+**Image — veizik-flux 1.0.7** (8 FLUX.1 [dev] pipelines in one package)
 
 | Model key | Model | Hugging Face checkpoint | Task |
 |---|---|---|---|
@@ -112,7 +112,7 @@ veizik list                           # model engines: installed and available
 veizik install qwen36                 # Qwen package (release v1.1.4)
 veizik install wan22                  # WAN package (release v1.2.94; needs veizik CLI 1.7.53+)
 veizik install sd35                   # SD3.5 package (release v1.0.1)
-veizik install flux                   # FLUX.1 image package (release v1.0.6)
+veizik install flux                   # FLUX.1 image package (release v1.0.7)
 veizik activate                       # opens veizik.com/activate — approve this machine once
 #   no browser (SSH, servers)? create a key under "Browser-free activation" and a password under "CLI password"
 #   on your account page, then:  veizik activate --key vzek_… --password-stdin < pwfile
@@ -148,7 +148,7 @@ veizik uninstall qwen36               # removes an installed package (alias: vei
 - `veizik-shared-core.vzroot` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.1.4/veizik-shared-core.vzroot — sha256 `829f853b945dd6fe403a3c63378fb76ffe5459a65296718d22b0483c4c1db51c`
 - `veizik-wan-1.2.94-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.2.94/veizik-wan-1.2.94-linux-x86_64.vzpack — sha256 `925f8b39aa546a90e0b66f0056072411526109cca1324198e53d4319313880f2`
 - `veizik-sd35-1.0.1-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.0.1/veizik-sd35-1.0.1-linux-x86_64.vzpack — sha256 `81a6629d8aa26cde50b2c934509be28b11df11f890e50a88528572a27141fcde`
-- `veizik-flux-1.0.6-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.0.6/veizik-flux-1.0.6-linux-x86_64.vzpack — sha256 `35505b84ad096e498de1f7717cf29c72f6ab71078c7d005e9f6153e11494de61`
+- `veizik-flux-1.0.7-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.0.7/veizik-flux-1.0.7-linux-x86_64.vzpack — sha256 `b9ed48894e7704d031fdd3b90768a227479ae84963d4d951d6d649113405a463`
 
 What needs the network: installing a package, creating the account, activating the device and renewing its lease. Generation itself does not.
 
