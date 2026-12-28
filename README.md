@@ -1,6 +1,6 @@
 # veizik-cuda
 
-![release](https://img.shields.io/badge/release-flux_1.0.7_sd35_1.0.1_qwen_1.1.4_wan_1.2.94-1f6feb)
+![release](https://img.shields.io/badge/release-flux_1.0.7_sd35_1.0.2_qwen_1.1.4_wan_1.2.94-1f6feb)
 ![platform](https://img.shields.io/badge/platform-Linux_x86--64_NVIDIA_sm__80--sm__120a-444)
 ![dependencies](https://img.shields.io/badge/dependencies-NVIDIA_driver_only-2ea043)
 ![licence](https://img.shields.io/badge/licence-free_for_personal_and_eval-informational)
@@ -55,8 +55,9 @@ veizik run wan22_i2v_a14b "a bird takes off from a branch" \
 ```
 
 ## Supported environment and models
-- Linux x86-64, running natively or under WSL2 on Windows with the current NVIDIA Windows driver, with an NVIDIA GPU of compute capability 8.0 or newer and a driver that provides `libcuda.so.1`. No CUDA toolkit and no Python are needed. One GPU runs one model.
+- Linux x86-64, running natively or under WSL2 on Windows with the current NVIDIA Windows driver, with an NVIDIA GPU of compute capability 8.0, 8.6, 8.9, 9.0, 10.0 or 12.0 (SD3.5: not 9.0) and a driver that provides `libcuda.so.1`. No CUDA toolkit and no Python are needed. One GPU runs one model.
 - GPU code ships as a separate precompiled set per architecture: `sm_80` (A100), `sm_86` (RTX 3090, RTX A5000, A40), `sm_89` (RTX 4090, L4, L40S), `sm_90a` (H100), `sm_100a` (B200), `sm_120a` (RTX 5090, RTX PRO 6000 Blackwell). A GPU architecture not in this list has no GPU code in these packages.
+- The SD3.5 package (v1.0.2) covers fewer GPUs: compute capability 8.0, 8.6 to 8.9, 10.0 and 12.0. On any other GPU, H100 and H200 included, the run stops with a message before it starts. Its pictures were checked on an RTX 3090; it has not been run on other GPUs yet.
 - Every device is activated once (https://veizik.com/activate). The engines open their GPU code only on an activated device.
 - Model weights are not included. You download each checkpoint from its publisher, under the publisher's licence.
 
@@ -111,7 +112,7 @@ export PATH="$HOME/.local/bin:$PATH"
 veizik list                           # model engines: installed and available
 veizik install qwen36                 # Qwen package (release v1.1.4)
 veizik install wan22                  # WAN package (release v1.2.94; needs veizik CLI 1.7.53+)
-veizik install sd35                   # SD3.5 package (release v1.0.1)
+veizik install sd35                   # SD3.5 package (release v1.0.2)
 veizik install flux                   # FLUX.1 image package (release v1.0.7)
 veizik activate                       # opens veizik.com/activate — approve this machine once
 #   no browser (SSH, servers)? create a key under "Browser-free activation" and a password under "CLI password"
@@ -147,7 +148,7 @@ veizik uninstall qwen36               # removes an installed package (alias: vei
 - `veizik-qwen-cuda-1.1.4-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.1.4/veizik-qwen-cuda-1.1.4-linux-x86_64.vzpack — sha256 `0d925ad92f450e833367834924e4d5d078edab7c546499e214f17b476a930f5e`
 - `veizik-shared-core.vzroot` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.1.4/veizik-shared-core.vzroot — sha256 `829f853b945dd6fe403a3c63378fb76ffe5459a65296718d22b0483c4c1db51c`
 - `veizik-wan-1.2.94-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.2.94/veizik-wan-1.2.94-linux-x86_64.vzpack — sha256 `925f8b39aa546a90e0b66f0056072411526109cca1324198e53d4319313880f2`
-- `veizik-sd35-1.0.1-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.0.1/veizik-sd35-1.0.1-linux-x86_64.vzpack — sha256 `81a6629d8aa26cde50b2c934509be28b11df11f890e50a88528572a27141fcde`
+- `veizik-sd35-1.0.2-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.0.2/veizik-sd35-1.0.2-linux-x86_64.vzpack — sha256 `a8045a6a5424c1d28ab97910b29e4c2d748601d24b0096f30a58f278a710c927`
 - `veizik-flux-1.0.7-linux-x86_64.vzpack` — https://github.com/veizikhq/veizik-cuda/releases/download/v1.0.7/veizik-flux-1.0.7-linux-x86_64.vzpack — sha256 `b9ed48894e7704d031fdd3b90768a227479ae84963d4d951d6d649113405a463`
 
 What needs the network: installing a package, creating the account, activating the device and renewing its lease. Generation itself does not.
